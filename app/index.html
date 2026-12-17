@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma voiture</title>
+<meta name="description" content="Retrouver sa voiture et vérifier qu'elle est garée dans ses secteurs d'abonnement résident TaM à Montpellier.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ma voiture">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <main>
+    <!-- VOITURE -->
+    <section id="v-carte" class="view">
+      <div class="map-wrap">
+        <div id="map" class="map" role="region" aria-label="Carte"></div>
+        <div class="float-top">
+          <div class="brand"><img src="icons/favicon-32.png" alt="" width="20" height="20"><span>Ma voiture</span></div>
+          <span id="hors-ligne" class="chip" hidden>Hors ligne</span>
+        </div>
+        <div class="fabs">
+          <button id="btn-moi" class="fab" type="button" aria-label="Afficher ma position"></button>
+        </div>
+      </div>
+      <div id="sheet" class="sheet" aria-live="polite"></div>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section id="v-historique" class="view page" hidden>
+      <h1>Historique</h1>
+      <p class="mute">Tes <span id="nb-histo">7</span> derniers stationnements, gardés sur ce téléphone.</p>
+      <ul id="histo" class="histo"></ul>
+    </section>
+
+    <!-- COMPTE -->
+    <section id="v-compte" class="view page" hidden>
+      <h1>Compte</h1>
+
+      <div class="card">
+        <label class="field"><span>Prénom</span>
+          <input id="f-prenom" type="text" autocomplete="given-name" placeholder="Ex. Camille" maxlength="40"></label>
+        <label class="field"><span>Véhicule</span>
+          <input id="f-vehicule" type="text" placeholder="Ex. Clio grise" maxlength="40"></label>
+        <label class="field"><span>Plaque</span>
+          <input id="f-plaque" type="text" autocapitalize="characters" placeholder="AB-123-CD" maxlength="12"></label>
+      </div>
+
+      <h2>Secteurs de mon abonnement résident</h2>
+      <div class="card">
+        <label class="field"><span>Secteur 1 (secteur de résidence)</span>
+          <select id="f-secteur1"></select></label>
+        <label class="field"><span>Secteur 2 (facultatif, secteur voisin)</span>
+          <select id="f-secteur2"></select></label>
+        <p id="resume-secteurs" class="resume"></p>
+        <p class="mute small">Choisis les secteurs inscrits sur ton abonnement TaM. Le secteur 2 doit toucher le secteur 1 : seuls ses voisins sont proposés.</p>
+      </div>
+
+      <h2>Fin d'abonnement</h2>
+      <div class="card">
+        <label class="field"><span>Date de fin (facultatif)</span>
+          <input id="f-fin" type="date"></label>
+        <p id="msg-fin" class="banner lim" hidden></p>
+        <p class="mute small">Simple rappel : si la date est passée, un message s'affiche. Rien n'est bloqué.</p>
+      </div>
+
+      <h2>Données des secteurs</h2>
+      <div class="card">
+        <p id="etat-donnees" class="small"></p>
+        <p class="mute small">Mises à jour chaque semaine depuis l'open data. Le résultat de l'app est indicatif : les panneaux sur place font foi.</p>
+      </div>
+
+      <h2>Sources et confidentialité</h2>
+      <div class="card small sources">
+        <p><b>Secteurs et zones de stationnement</b> : © Montpellier Méditerranée Métropole / TaM, jeu de données
+          <a href="https://data.montpellier3m.fr/dataset/stationnement-payant-en-voirie-montpellier" target="_blank" rel="noopener">« Stationnement payant en voirie à Montpellier »</a>,
+          licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
+        <p><b>Fond de carte</b> : © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">les contributeurs d'OpenStreetMap</a> (ODbL),
+          extrait préparé avec <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>.
+          Carte affichée avec <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a> (BSD), polices Noto Sans (SIL OFL), icônes dérivées de tangrams/icons (MIT).</p>
+        <p><b>Tes données restent sur ce téléphone</b> : profil, position de la voiture, note et historique ne sont envoyés nulle part. Pas de compte, pas de pub, pas de statistiques.</p>
+        <p><b>Ce qui sort quand même du téléphone</b> :</p>
+        <ul>
+          <li>à l'ouverture, l'app et ses mises à jour sont téléchargées depuis l'hébergeur (GitHub Pages), qui voit ton adresse IP mais pas ta position ;</li>
+          <li>le plan de Montpellier est téléchargé en entier une fois, au même endroit : personne ne sait quelle zone tu regardes ;</li>
+          <li>le bouton <b>Itinéraire</b> ouvre Apple Plans ou Google Maps avec la position de la voiture : Apple ou Google la reçoivent, avec ta position pour calculer le trajet ;</li>
+          <li>la localisation elle-même vient du téléphone, qui peut s'aider du Wi-Fi ou du réseau selon tes réglages système.</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn danger" id="btn-effacer">Effacer toutes mes données</button>
+      <p class="mute small center">Version <span id="version">—</span></p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#carte" data-tab="carte"><span class="ti" data-icon="car"></span><span>Voiture</span></a>
+    <a href="#historique" data-tab="historique"><span class="ti" data-icon="clock"></span><span>Historique</span></a>
+    <a href="#compte" data-tab="compte"><span class="ti" data-icon="user"></span><span>Compte</span></a>
+  </nav>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-txt">
+    <p id="modal-txt"></p>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="modal-non">Annuler</button>
+      <button type="button" class="btn primary" id="modal-oui">OK</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/pmtiles/pmtiles.js"></script>
+<script src="vendor/basemaps/basemaps.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

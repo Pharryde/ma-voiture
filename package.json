@@ -1,0 +1,23 @@
+{
+  "name": "ma-voiture",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Retrouver sa voiture et vérifier ses secteurs d'abonnement résident TaM à Montpellier (PWA, données sur le téléphone).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "serveur": "node outils/serveur.mjs",
+    "donnees": "node outils/maj-donnees.mjs",
+    "carte": "node outils/extraire-carte.mjs",
+    "vendor": "node outils/copier-vendor.mjs"
+  },
+  "devDependencies": {
+    "@protomaps/basemaps": "5.7.2",
+    "maplibre-gl": "6.22.0",
+    "pmtiles": "4.5.0"
+  }
+}

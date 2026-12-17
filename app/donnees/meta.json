@@ -1,0 +1,22 @@
+{
+  "source": "Montpellier Méditerranée Métropole / TaM, open data « Stationnement payant en voirie à Montpellier »",
+  "page": "https://data.montpellier3m.fr/dataset/stationnement-payant-en-voirie-montpellier",
+  "licence": "ODbL 1.0 (Open Database License)",
+  "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "fichiers": {
+    "secteurs.json": {
+      "source": "https://data.montpellier3m.fr/sites/default/files/ressources/TAM_MMM_SecteursStationnement.json",
+      "entites": 21,
+      "empreinte": "8796818f8ca9e541",
+      "modifie_le": "2026-12-17T11:41:42.235Z",
+      "verifie_le": "2026-12-17T11:41:42.235Z"
+    },
+    "zones.json": {
+      "source": "https://data.montpellier3m.fr/sites/default/files/ressources/TAM_MMM_ZoneStationnement.json",
+      "entites": 4,
+      "empreinte": "e88d195aca24833d",
+      "modifie_le": "2026-12-17T11:41:42.235Z",
+      "verifie_le": "2026-12-17T11:41:42.235Z"
+    }
+  }
+}
